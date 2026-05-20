@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Boutique Chaussures</title>
+  <style>
+    :root {
+      --bg-light: #f9f9f9;
+      --text-light: #222;
+      --bg-dark: #121212;
+      --text-dark: #f1f1f1;
+      --accent: #0078d7;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: var(--bg-light);
+      color: var(--text-light);
+      transition: background 0.3s, color 0.3s;
+    }
+
+    body.dark {
+      background: var(--bg-dark);
+      color: var(--text-dark);
+    }
+
+    header {
+      background: var(--accent);
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      background: #eee;
+      padding: 10px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--accent);
+      font-weight: bold;
+    }
+
+    nav button {
+      padding: 5px 10px;
+      border: none;
+      cursor: pointer;
+      background: var(--accent);
+      color: white;
+      border-radius: 5px;
+    }
+
+    section {
+      max-width: 900px;
+      margin: auto;
+      padding: 20px;
+    }
+
+    h2 {
+      border-bottom: 2px solid var(--accent);
+      padding-bottom: 5px;
+    }
+
+    .produit {
+      border: 1px solid #ccc;
+      padding: 15px;
+      margin: 10px 0;
+      border-radius: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    body.dark .produit {
+      border: 1px solid #444;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: var(--accent);
+      color: white;
+      margin-top: 30px;
+    }
+
+    input {
+      padding: 8px;
+      margin: 5px;
+    }
+
+    #add-btn {
+      padding: 8px 15px;
+      background: var(--accent);
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .actions button {
+      margin-left: 5px;
+      padding: 5px 10px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .edit-btn { background: orange; color: white; }
+    .delete-btn { background: red; color: white; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Boutique de Chaussures</h1>
+    <p>Mode & Confort au quotidien</p>
+  </header>
+
+  <nav>
+    <a href="#accueil">Accueil</a>
+    <a href="#produits">Produits</a>
+    <a href="#contact">Contact</a>
+    <button onclick="toggleTheme()">🌙 / ☀️</button>
+  </nav>
+
+  <section id="accueil">
+    <h2>Accueil</h2>
+    <p>Bienvenue dans notre boutique en ligne. Ajoutez vos chaussures à vendre avec leur prix en Ariary FMG.</p>
+  </section>
+
+  <section id="produits">
+    <h2>Produits en vente</h2>
+    <div>
+      <input type="text" id="nom" placeholder="Nom du produit">
+      <input type="number" id="prix" placeholder="Prix (Ariary FMG)">
+      <button id="add-btn" onclick="ajouterProduit()">Ajouter</button>
+    </div>
+    <div id="liste-produits"></div>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <p>Email : contact@boutique-chaussures.com</p>
+    <p>Téléphone : +261 34 12 34 567</p>
+  </section>
+
+  <section id="produits">
+    <h2>Nos Chaussures</h2>
+    <div class="produit">
+      <div>
+        <h3>Baskets Sport</h3>
+        <p>Chaussures légères et respirantes pour le sport.</p>
+        <p><strong>Prix : 50000ar</strong></p>
+      </div>
+      <img src="https://via.placeholder.com/120x80?text=Baskets" alt="Baskets">
+    </div>
+    <div class="produit">
+      <div>
+        <h3>Chaussures de Ville</h3>
+        <p>Élégantes et confortables pour vos sorties.</p>
+        <p><strong>Prix : 80000ar</strong></p>
+      </div>
+      <img src="https://via.placeholder.com/120x80?text=Ville" alt="Chaussures de ville">
+    </div>
+    <div class="produit">
+      <div>
+        <h3>Sandales Été</h3>
+        <p>Idéales pour les journées ensoleillées.</p>
+        <p><strong>Prix : 10000ar</strong></p>
+      </div>
+      <img src="https://via.placeholder.com/120x80?text=Sandales" alt="Sandales">
+    </div>
+  </section>
+
+  </section>
+
+  <footer>
+    <p>&copy; 2026 Boutique comfy - Tous droits réservés</p>
+  </footer>
+
+  <script>
+    function toggleTheme() {
+      document.body.classList.toggle("dark");
+    }
+
+    function ajouterProduit() {
+      const nom = document.getElementById("nom").value.trim();
+      const prix = document.getElementById("prix").value.trim();
+
+      if (nom === "" || prix === "") {
+        alert("Veuillez entrer un nom et un prix.");
+        return;
+      }
+
+      const div = document.createElement("div");
+      div.className = "produit";
+      div.innerHTML = `
+        <div>
+          <h3>${nom}</h3>
+          <p><strong>Prix : ${prix} Ariary FMG</strong></p>
+        </div>
+        <div class="actions">
+          <button class="edit-btn" onclick="modifierProduit(this)">Modifier</button>
+          <button class="delete-btn" onclick="supprimerProduit(this)">Supprimer</button>
+        </div>
+      `;
+
+      document.getElementById("liste-produits").appendChild(div);
+
+      document.getElementById("nom").value = "";
+      document.getElementById("prix").value = "";
+    }
+
+    function supprimerProduit(btn) {
+      btn.parentElement.parentElement.remove();
+    }
+
+    function modifierProduit(btn) {
+      const produitDiv = btn.parentElement.parentElement;
+      const nom = produitDiv.querySelector("h3").textContent;
+      const prixText = produitDiv.querySelector("p").textContent;
+      const prix = prixText.replace("Prix : ", "").replace(" Ariary FMG", "");
+
+      document.getElementById("nom").value = nom;
+      document.getElementById("prix").value = prix;
+
+      produitDiv.remove();
+    }
+  </script>
+</body>
+</html>

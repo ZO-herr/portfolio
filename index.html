@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mon Portfolio Monégasque</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Barre de Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">MonPortfolio</a>
+            <div class="nav-tabs">
+                <button class="tab-btn active" data-target="cv">Mon CV</button>
+                <button class="tab-btn" data-target="projets">Mes Projets</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Conteneur Principal -->
+    <main class="content-container">
+        
+        <!-- Section CV -->
+        <section id="cv" class="content-section active">
+            <h2>Mon Parcours</h2>
+            <div class="card">
+                <h3>Développeur Front-End</h3>
+                <span class="date">2026 - Présent</span>
+                <p>Création d'interfaces utilisateurs modernes, accessibles et performantes.</p>
+            </div>
+            <div class="card">
+                <h3>Formation</h3>
+                <span class="date">2025</span>
+                <p>Creation du site vitrine présentant des projets.</p>
+            </div>
+        </section>
+
+        <!-- Section Projets -->
+        <section id="projets" class="content-section">
+            <h2>Mes Réalisations</h2>
+            <div class="projects-grid">
+                
+                <!-- Projet 1 -->
+                <div class="card project-card">
+                    <h3>TODO-liste</h3>
+                    <p>Application web de gestion d'utilisateurs.</p>
+                    <a href="Todo.zo.html" class="btn-project">
+                        Voir le projet
+                        <svg class="btn-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                            <polyline points="12 5 19 12 12 19"></polyline>
+                        </svg>
+                    </a>
+                </div>
+
+                <!-- Projet 2 -->
+                <div class="card project-card">
+                    <h3>Vente du chaussures</h3>
+                    <p>Une vitrine de commerce en ligne pour une boutique de chaussures.</p>
+                    <a href="Vente.html" class="btn-project">
+                        Voir le projet
+                        <svg class="btn-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                            <polyline points="12 5 19 12 12 19"></polyline>
+                        </svg>
+                    </a>
+                </div>
+                <!-- projet 3-->
+
+              <div class="card project-card">
+                    <h3>Module de Restriction d'Âge en JavaScript</h3>
+                    <p>Un système de vérification d'âge ultra-simple en JavaScript.</p>
+                    <a href="Ende.html" class="btn-project">
+                        Voir le projet
+                        <svg class="btn-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                            <polyline points="12 5 19 12 12 19"></polyline>
+                        </svg>
+                    </a>
+                </div>
+          
+            </div>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

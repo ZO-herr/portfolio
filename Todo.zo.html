@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h2>Todo-liste</h2>
+    <strong>Nom complet :</strong><input type="text" id="Name" placeholder="Enter name..."><br><br>
+    <strong>Date de naissance :</strong><input type="text" id="Date" placeholder="Enter your birthday..."><br><br>
+    <strong>Numero de telephone :</strong><input type="text" id="Number" placeholder="Number phone..."><br><br>
+
+        <button onclick="Drop()">Add</button>
+        <p id="message"></p>
+        <p id="listeUser"></p>
+       
+
+        <script>
+            const nameH =document.getElementById('Name') ;
+            const bornH =document.getElementById('Date') ;
+            const phoneH =document.getElementById('Number') ;
+            const message =document.getElementById('message') ;
+
+            let stockagePerson =JSON.parse(localStorage.getItem('stockagePerson')) || [] ;
+
+            function uptdapteTable() {
+                localStorage.setItem('stockagePerson' ,JSON.stringify(stockagePerson)) ;
+            }
+
+
+            function Drop() {
+                
+                const name =nameH.value;
+                const date =bornH.value;
+                const phone =phoneH.value;
+
+                if (name ==="" || date ==="" || phone ==="" ) {
+                    message.innerHTML ="veuillez completer les champs"
+                    message.style.color ='green';
+                }
+                else{
+                    stockagePerson.push({name ,date ,phone}) ;
+                    localStorage.setItem('stockagePerson' ,JSON.stringify(stockagePerson)) ;
+                    alert('Save') ;
+
+                    displayUser() ;
+                }
+            }
+
+
+            const listeUser =document.getElementById('listeUser') ;
+            
+
+
+
+            function displayUser() {
+            listeUser.innerHTML ="" ;
+
+            stockagePerson.forEach((user ,index) => {
+            const h4 =document.createElement('h4') ;
+            h4.innerHTML =`${user.name} <br> ${user.date} <br> ${user.phone}` ;
+            listeUser.appendChild(h4) ;
+
+
+            const btnModify =document.createElement('button') ;
+            btnModify.textContent ="Modify"
+            listeUser.appendChild(btnModify) ;
+            btnModify.addEventListener('click' ,() => modifiyInfo(user)) ;
+
+
+            const btnDelete =document.createElement('button') ;
+            btnDelete.textContent ="Delete" ;
+            listeUser.appendChild(btnDelete) ;
+            btnDelete.addEventListener('click' ,() => deleteInfo(index)) ;
+            })
+
+            }
+
+
+
+            function modifiyInfo(user) {
+                const newName =prompt( 'Enter new name' ,user.name);
+
+                if (newName !== null && newName.trim() !== "") {
+                    user.name = newName ;
+                    displayUser() ;
+                    uptdapteTable() ;
+                }
+
+                const newDate =prompt('Enter new date' ,user.date);
+
+                if( newDate !== null && newDate.trim() !== "") {
+                    user.date =newDate ;
+                    displayUser() ;
+                    uptdapteTable() ;
+                }
+
+                const newPhone =prompt('Enter new phone' ,user.phone) ;
+
+                if (newPhone !== null && newPhone.trim() !== "") {
+                    user.phone = newPhone ;
+                    displayUser() ;
+                    uptdapteTable() ;
+                }
+
+            }
+
+
+
+
+            function deleteInfo(index) {
+                stockagePerson.splice(index ,1) ;
+                displayUser() ;
+                uptdapteTable() ;
+            }
+
+
+            displayUser() ;
+
+            
+            
+
+
+        </script>
+        
+</body>
+</html>

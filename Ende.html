@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <input type="text" id="age">
+    <button onclick="submit()">submit</button>
+    <p id="message"></p>
+    <script>
+function submit() {
+     const zo =document.getElementById("age").value ;
+     if (18> zo) {
+     document.getElementById("message").innerHTML ="you are young" ;  
+     document.getElementById("message").style.color ="green" ;
+     } 
+
+     else{
+       document.getElementById("message").innerHTML = "you are old enought" ;
+       document.getElementById("message").style.color ="red"
+     }
+}
+
+    </script>
+
+
+</body>
+</html>
